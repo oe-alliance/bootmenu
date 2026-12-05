@@ -275,13 +275,9 @@ main() {
 		                 4fdfd0e5838eaf79224869e6fa9591350c762a7d5ef64cc635f9ece15f1b9f48
 		                 a60724691a60497e046908825370326967f8c8944ed6148ad5c23c38f34cd6d2
 		                 518689a61d832b9e869991874f06d3afc4781b84783191c76c6d48ae550b96f4' ;;
-		one) v41pin=b3cca7d01987ed42cc7cd9d764dedb2a6dc66eeb9b4713d056c64a791337112b
-		     v40pin=e7e54763a232cd82330a88b43808cde2b2f42363970f43581ccbde26166a282b; v39pin=2405c977980a980ab982a633056f7e5ef71768ba65b795de51277fdc6f3daade
-		     v38pin=0912d7dae4820ac59ee8d232367b65db494f4760b2fc6feb6e833e7cbf54797c; nextpin=a541ea7465fd6dfa987ab4718c941a811995db8d94bf48a6057869976ba46e01; pin=c9caee39e793f2fdc21758e47418d43a57ed40af5244f06fc96dffe240a681f4
+		one) rescue_pin=b6f857c3c5489fe0d19d29bce3f96f17cc9803f2c6a612bdcdaf12364c33df84
 		     fpver=1.15; fppin=f290ddf205a2f2e18a2b55df6336385fda828bd18a8676b6111fa8ab916ebbd0; fpalt=cdc3043abb9be9fdf81f4a5e06d609735721c6c004555af0a0f82b2e22aafb63 ;;
-		two) v41pin=48ff85b41d2093541f233ccdf9cdee628629a0cd5486d59826de5e28f306fffe
-		     v40pin=f47dc606b2edd23794a3386d76dea8f1e7a6f3ab495498d86cf6810fdd04ea55; v39pin=302d3d2b4137baf49dcca7357f8ab46f7d7e96b57805e06d2fc89f5736ce9b4b
-		     v38pin=d4bd16b6443d01b9c506a896d2f1cb08b0d5ef83c6610d12d87b8f00b16dde34; nextpin=33396dc9d73f2898f507a731fbd1d5bcf6957e33bc742c169621f1bb4ea4bc0e; pin=05b8e83429f0f5a338f65b56f49d518ab8f84d829b94ab30bbf5e71c7941198e
+		two) rescue_pin=36f77797194118755d6ad969e1e6180edbd0c1c393120cd254854f9b2731c15d
 		     fpver=1.14; fppin=5e379805f4961b69cd549e2d5742d97115409a93fb2e25800c0ef24022c14ce5; fpalt=7dac304e7bed79438ca6935693533386f1759e41df8406621d46b84b6ebb1c0c ;;
 		*) die "Unsupported receiver: $model";;
 	esac
@@ -298,7 +294,7 @@ main() {
 	chmod 700 "$tmp/helper"; helper=$tmp/helper
 	echo "Dreambox $model: checking the online internal rescue release..."
 	catalogue rescue rescue
-	payload "$tmp/odr" "$pin" "$nextpin" "$v38pin" "$v39pin" "$v40pin" "$v41pin"
+	payload "$tmp/odr" "$rescue_pin"
 	rescue_size=$bytes; rescue_sha=$digest
 	printf 'Rescue: ODR %s (%s bytes)\n' "$version" "$bytes"
 	"$helper" check "$model" "$tmp/odr" "$rescue_size" "$rescue_sha" "$cid" || exit 1
